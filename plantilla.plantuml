@@ -1,0 +1,24 @@
+@startuml casousoEquiposTecnologicos
+
+actor "estudiante" as est
+actor "faculta ing sistemas" as sistemas 
+
+rectangle "Prestamo de equipos tecnologicos" {
+   usecase "UC1. Iniciar sesion" as UC1
+    usecase "UC2. Solicitar prestamo de equipo" as UC2
+    usecase "UC3. Devolver equipo" as UC3
+    usecase "UC4. Consultar estado de prestamo" as UC4
+    usecase "UC5. Gestionar prestamos" as UC5
+}
+
+est --> UC1
+est --> UC2
+est --> UC3
+
+sistemas --> UC5
+sistemas --> UC4
+
+UC5 --> UC4
+UC1 --> UC4
+
+@enduml

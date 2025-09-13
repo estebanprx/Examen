@@ -1,0 +1,147 @@
+@startuml casousoEquiposTecnologicos
+
+class Usuario {
+    +idUsuario: int
+    +nombre: string
+    +email: string
+    +telefono: string
+    +rol: string
+    +iniciarSesion(): boolean
+    +cerrarSesion(): void
+}
+
+class Estudiante {
+    +matricula: string
+    +carrera: string
+    +solicitarPrestamo(equipo: EquipoTecnologico): Prestamo
+    +devolverEquipo(prestamo: Prestamo): void
+    +consultarEstadoPrestamo(prestamo: Prestamo): string
+    +historialEstudiante(): List<Prestamo>
+
+}
+
+class FacultadIngSistemas {
+    +gestionarPrestamos(): void
+    +consultarEstadoPrestamo(prestamo: Prestamo): string
+    +registrarEquipo(equipo: EquipoTecnologico): void
+    +gestionarMultas(): void
+    +historialEstudiante(estudiante: Estudiante): List<Prestamo>
+
+
+}
+
+class Menu {
+    - id : int
+    - fecha: date
+    - items: List<Item>
+    + mostrarMenu(): void
+    + seleccionarOpcion(opcion: int): void
+}
+
+class Item {
+    - id : int
+    - nombre: string
+    - descripcion: string
+    + mostrarItem(): void
+}
+
+class EquipoTecnologico {
+    +idEquipo: int
+    +tipo: string
+    +marca: string
+    +modelo: string
+    +ram: string
+    +almacenamiento: string
+    +procesador: string
+    +estado: string
+}
+
+class Prestamo {
+    +idPrestamo: int
+    +fechaPrestamo: date
+    +fechaDevolucion: date
+    +estado: string
+    +calcularMulta(): float
+    +actualizarEstado(nuevoEstado: string): void
+
+}
+
+class Notificacion {
+    +idNotificacion: int
+    +mensaje: string
+    +fechaEnvio: date
+    +enviarNotificacion(usuario: Usuario): void
+
+}
+
+class Estado {
+    +idEstado: int
+    +descripcion: string
+    +actualizarEstado(nuevoEstado: string): void
+
+}
+
+class Fecha_Limite {
+    +fechaEnvio: date
+    +idFechaLimite: int
+    +fecha: date
+    +calcularDiasRestantes(): int
+
+}
+
+class Justificacion {
+    +idJustificacion: int
+    +motivo: string
+    +fecha: date
+    +aprobarJustificacion(): boolean
+    +rechazarJustificacion(): boolean
+
+}
+
+class Multa {
+    +idMulta: int
+    +monto: float
+    +fechaImposicion: date
+    +pagarMulta(): boolean
+    +consultarEstadoMulta(): string
+
+}
+
+class Recordatorio {
+    +idRecordatorio: int
+    +mensaje: string
+    +fechaEnvio: date
+    +enviarRecordatorio(usuario: Usuario): void
+    +multaPorRetraso(): void
+
+}
+
+class Inventario {
+    +idInventario: int
+    +ubicacion: string
+    +listarEquiposDisponibles(): List<EquipoTecnologico>
+    +actualizarInventario(equipo: EquipoTecnologico, nuevoEstado: string): void
+
+
+}
+
+Usuario <|-- Estudiante
+Usuario <|-- FacultadIngSistemas
+Estudiante "1" -- "0..*" Prestamo
+Prestamo "1" -- "1" EquipoTecnologico
+FacultadIngSistemas "1" -- "0..*" Prestamo 
+Prestamo "1" -- "1" Estado 
+Prestamo "1" -- "0..1" Multa 
+Prestamo "1" -- "0..1" Justificacion 
+Prestamo "1" -- "0..1" Fecha_Limite 
+Prestamo "1" -- "0*" Notificacion 
+Prestamo "1" -- "0*" Recordatorio 
+FacultadIngSistemas "1" -- "1" Inventario 
+Menu "1" -- "0*" Item : contiene >
+
+
+
+
+
+@enduml
+
